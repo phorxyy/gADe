@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Kaçan Buton</title>
+
+<style>
+    body {
+        margin: 0;
+        width: 100vw;
+        height: 100vh;
+        background: radial-gradient(circle, #111, #000);
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+    }
+
+    #container {
+        position: absolute;
+        text-align: center;
+    }
+
+    #question {
+        color: white;
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+
+    #btn {
+        padding: 20px 35px;
+        font-size: 20px;
+        border: none;
+        border-radius: 40px;
+        cursor: pointer;
+        background: linear-gradient(45deg, hotpink, red);
+        color: white;
+        box-shadow: 0 0 20px hotpink;
+    }
+
+    .emoji {
+        position: absolute;
+        font-size: 28px;
+        animation: fly 2s linear forwards;
+        pointer-events: none;
+    }
+
+    @keyframes fly {
+        from {
+            transform: translate(0,0);
+            opacity: 1;
+        }
+        to {
+            transform: translate(var(--x), var(--y));
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div id="container">
+    <div id="question">Hazır mısın? 😎</div>
+    <button id="btn">Bana Tıkla 👀</button>
+</div>
+
+<script>
+const container = document.getElementById("container");
+const question = document.getElementById("question");
+const btn = document.getElementById("btn");
+
+const questions = [
+    "En sevdiğin yemek ne? 🍕",
+    "Gece mi gündüz mü? 🌙☀️",
+    "Oyun mu film mi? 🎮🎬",
+    "Tatlı mı tuzlu mu? 🍰🥨",
+    "Uyku mu eğlence mi? 😴🥳",
+    "Kazanacağına emin misin? 😏"
+];
+
+const emojis = ["💖","😂","🔥","✨","😎","💥","🥳"];
+
+btn.onclick = () => {
+    // Yeni soru
+    question.innerText = questions
